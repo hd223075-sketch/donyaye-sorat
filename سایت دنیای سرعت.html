@@ -1,0 +1,1189 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090711">
+
+<title>دنیای سرعت | دانلود بازی Dino Rush برای اندروید</title>
+
+<meta name="description" content="به دنیای سرعت خوش آمدید! بازی Dino Rush را دانلود کن، از موانع عبور کن، رکورد بزن، در جدول آنلاین رقابت کن و قهرمان جام هفتگی شو.">
+<meta name="keywords" content="دنیای سرعت, دانلود دنیای سرعت, بازی دنیای سرعت, Dino Rush, دانلود Dino Rush, بازی دایناسوری, بازی اندروید, بازی رکوردی, بازی پرش, بازی آنلاین">
+<meta name="author" content="Donyaye Sorat">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="language" content="Persian">
+<meta name="application-name" content="دنیای سرعت">
+
+<!-- آدرس دامنه خودت را اینجا جایگزین کن -->
+<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fa_IR">
+<meta property="og:site_name" content="دنیای سرعت">
+<meta property="og:title" content="دنیای سرعت | Dino Rush">
+<meta property="og:description" content="آماده‌ای رکوردها را بشکنی؟ وارد دنیای سرعت شو و بازی Dino Rush را تجربه کن!">
+<meta property="og:url" content="https://YOUR-DOMAIN.com/">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/cover.jpg">
+<meta property="og:image:alt" content="بازی دنیای سرعت Dino Rush">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="دنیای سرعت | Dino Rush">
+<meta name="twitter:description" content="دانلود بازی دنیای سرعت و رقابت برای ثبت رکوردهای جدید">
+<meta name="twitter:image" content="https://YOUR-DOMAIN.com/cover.jpg">
+
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"VideoGame",
+  "name":"دنیای سرعت",
+  "alternateName":"Dino Rush",
+  "description":"بازی دایناسوری دنیای سرعت؛ از موانع عبور کن، امتیاز جمع کن و رکوردهای جدید ثبت کن.",
+  "inLanguage":"fa",
+  "gamePlatform":"Android",
+  "applicationCategory":"GameApplication",
+  "operatingSystem":"Android",
+  "genre":["Arcade","Endless Runner"],
+  "url":"https://YOUR-DOMAIN.com/"
+}
+</script>
+
+<style>
+:root{
+ --bg:#090711;
+ --panel:#12101f;
+ --panel2:#191329;
+ --gold:#f5c76a;
+ --gold2:#ffe7a9;
+ --purple:#9b5cff;
+ --purple2:#6429d8;
+ --white:#fff;
+ --muted:#aaa4bb;
+ --border:rgba(255,255,255,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--white);
+ font-family:'Vazirmatn',Tahoma,sans-serif;
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+.container{width:min(1160px,91%);margin:auto}
+.gold{color:var(--gold)}
+.gradient-text{
+ background:linear-gradient(90deg,#ffe8a6,#f3bd55,#b47aff);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+section{padding:90px 0}
+.section-head{text-align:center;margin-bottom:45px}
+.section-head small{
+ color:var(--gold);
+ letter-spacing:2px;
+ font-weight:800;
+}
+.section-head h2{
+ font-size:clamp(25px,4vw,39px);
+ margin:12px 0;
+}
+.section-head p{
+ color:var(--muted);
+ line-height:2;
+ max-width:650px;
+ margin:auto;
+}
+.bg-glow{
+ position:fixed;
+ width:450px;
+ height:450px;
+ border-radius:50%;
+ filter:blur(140px);
+ opacity:.13;
+ pointer-events:none;
+ z-index:-1;
+}
+.glow1{background:#822cff;top:100px;right:-250px}
+.glow2{background:#d69b24;bottom:0;left:-250px}
+
+/* HEADER */
+header{
+ position:sticky;
+ top:0;
+ z-index:1000;
+ background:rgba(9,7,17,.88);
+ backdrop-filter:blur(18px);
+ border-bottom:1px solid var(--border);
+}
+.nav{
+ min-height:76px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:20px;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ font-weight:900;
+ font-size:21px;
+}
+.brand-icon{
+ width:43px;
+ height:43px;
+ display:grid;
+ place-items:center;
+ border-radius:14px;
+ background:linear-gradient(135deg,#ffdf94,#b77aff);
+ color:#100a19;
+ font-size:24px;
+ box-shadow:0 0 25px #a76bff35;
+}
+.nav-links{display:flex;gap:25px;align-items:center}
+.nav-links a{
+ color:#c6c0d2;
+ font-size:13px;
+ transition:.2s;
+}
+.nav-links a:hover{color:var(--gold)}
+.nav-download{
+ padding:10px 19px;
+ border-radius:12px;
+ background:linear-gradient(120deg,var(--gold2),var(--gold));
+ color:#211506!important;
+ font-weight:900;
+}
+.menu-btn{
+ display:none;
+ background:none;
+ color:white;
+ border:1px solid var(--border);
+ padding:8px 12px;
+ border-radius:10px;
+ font-size:22px;
+}
+
+/* BUTTONS */
+.btn{
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ gap:10px;
+ border:0;
+ border-radius:14px;
+ padding:15px 25px;
+ font-weight:900;
+ cursor:pointer;
+ transition:.25s;
+}
+.btn:hover{transform:translateY(-4px)}
+.btn-gold{
+ background:linear-gradient(120deg,#ffe9ae,#eab84d);
+ color:#241506;
+ box-shadow:0 10px 35px #e8b84925;
+}
+.btn-purple{
+ background:linear-gradient(120deg,#a96bff,#6928d7);
+ color:white;
+ box-shadow:0 10px 35px #8c4aff30;
+}
+.btn-outline{
+ border:1px solid #ffffff24;
+ background:#ffffff08;
+ color:white;
+}
+
+/* HERO */
+.hero{
+ min-height:690px;
+ display:flex;
+ align-items:center;
+ padding:70px 0 85px;
+ position:relative;
+ overflow:hidden;
+}
+.hero-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:45px;
+ align-items:center;
+}
+.pill{
+ display:inline-flex;
+ align-items:center;
+ gap:8px;
+ border:1px solid #e8bd6550;
+ background:#e8bd6510;
+ color:var(--gold2);
+ border-radius:30px;
+ padding:8px 15px;
+ font-size:12px;
+ font-weight:800;
+}
+.hero h1{
+ font-size:clamp(39px,6vw,67px);
+ line-height:1.55;
+ margin:22px 0;
+ font-weight:900;
+}
+.hero-description{
+ color:#bcb5ca;
+ font-size:15px;
+ line-height:2.4;
+ max-width:550px;
+}
+.hero-actions{
+ display:flex;
+ gap:13px;
+ flex-wrap:wrap;
+ margin-top:30px;
+}
+.hero-note{
+ color:#827c91;
+ font-size:11px;
+ margin-top:18px;
+}
+.hero-art{
+ min-height:420px;
+ border-radius:35px;
+ position:relative;
+ overflow:hidden;
+ display:grid;
+ place-items:center;
+ background:
+ radial-gradient(ellipse at 50% 40%,#6832a4 0%,#251638 43%,#110d1d 75%);
+ border:1px solid #c18bff35;
+ box-shadow:0 30px 100px #8a45ff20;
+}
+.hero-art:before,.hero-art:after{
+ content:"";
+ position:absolute;
+ border:1px solid #e8bd6530;
+ border-radius:50%;
+ width:330px;
+ height:330px;
+}
+.hero-art:after{width:420px;height:420px}
+.dino{
+ font-size:155px;
+ filter:drop-shadow(0 15px 30px #0008);
+ z-index:2;
+ animation:float 3s ease-in-out infinite;
+}
+.art-label{
+ position:absolute;
+ bottom:35px;
+ z-index:3;
+ text-align:center;
+}
+.art-label strong{
+ display:block;
+ font-size:23px;
+ color:var(--gold);
+}
+.art-label span{font-size:12px;color:#c9bddc}
+.speed-line{
+ position:absolute;
+ width:120px;
+ height:3px;
+ background:linear-gradient(90deg,transparent,#e9bd70,transparent);
+ animation:move 3s linear infinite;
+}
+@keyframes float{50%{transform:translateY(-15px)}}
+@keyframes move{from{transform:translateX(-300px)}to{transform:translateX(300px)}}
+
+/* QUICK STATS */
+.stats{padding:0 0 55px}
+.stats-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+}
+.stat{
+ background:linear-gradient(135deg,#171225,#100d19);
+ border:1px solid var(--border);
+ padding:23px;
+ border-radius:19px;
+ text-align:center;
+}
+.stat strong{display:block;color:var(--gold);font-size:25px}
+.stat span{font-size:12px;color:var(--muted)}
+
+/* FEATURES */
+.features-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+.feature{
+ padding:25px;
+ border-radius:20px;
+ background:linear-gradient(145deg,#191429,#100e19);
+ border:1px solid var(--border);
+ transition:.3s;
+}
+.feature:hover{
+ transform:translateY(-7px);
+ border-color:#a86aff70;
+}
+.feature-icon{
+ width:53px;height:53px;
+ display:grid;place-items:center;
+ border-radius:16px;
+ background:#9a5aff19;
+ font-size:25px;
+ margin-bottom:18px;
+}
+.feature h3{font-size:17px}
+.feature p{font-size:13px;color:var(--muted);line-height:2.2}
+
+/* GAME DESCRIPTION */
+.about-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:50px;
+ align-items:center;
+}
+.about-visual{
+ min-height:340px;
+ border-radius:25px;
+ background:
+ radial-gradient(circle at center,#563184,#171025 70%);
+ display:grid;
+ place-items:center;
+ border:1px solid #b17aff30;
+}
+.about-visual span{font-size:120px}
+.about-text h2{font-size:33px;line-height:1.7}
+.about-text p{color:var(--muted);line-height:2.5;font-size:14px}
+.check-list{list-style:none;padding:0;line-height:3}
+.check-list li:before{content:"✓";color:var(--gold);font-weight:bold;margin-left:10px}
+
+/* SEASONS */
+.season-grid{
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ gap:12px;
+}
+.season{
+ min-height:145px;
+ border-radius:18px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ gap:10px;
+ border:1px solid var(--border);
+ background:linear-gradient(145deg,#20172f,#110e1c);
+}
+.season span{font-size:37px}
+.season strong{font-size:13px}
+
+/* COMPETITION */
+.competition{
+ border:1px solid #d5a84c45;
+ background:
+ radial-gradient(ellipse at top,#402a1e,#17101d 70%);
+ border-radius:30px;
+ padding:40px;
+ text-align:center;
+}
+.competition-icon{font-size:65px}
+.competition h2{font-size:30px;color:var(--gold)}
+.competition p{color:#c7bbcc;line-height:2.4;max-width:680px;margin:15px auto}
+.prize{
+ display:inline-block;
+ padding:12px 20px;
+ border-radius:13px;
+ background:#eac16d17;
+ color:#ffe4a0;
+ border:1px solid #eac16d45;
+ margin:12px 0 25px;
+ font-weight:800;
+}
+
+/* DOWNLOAD */
+.download-section{
+ background:
+ radial-gradient(ellipse at center,#38204e 0%,#100c1b 65%);
+ border-top:1px solid #a56cff25;
+ border-bottom:1px solid #a56cff25;
+ text-align:center;
+}
+.download-box{
+ max-width:760px;
+ margin:auto;
+ padding:35px;
+ border:1px solid #d7b26a50;
+ background:#100d1cbf;
+ border-radius:25px;
+}
+.download-box h2{font-size:35px}
+.download-box p{color:var(--muted);line-height:2.4}
+.download-icon{font-size:65px}
+.download-actions{margin-top:25px}
+.download-help{font-size:12px!important;color:#aaa!important}
+
+/* INSTALL */
+.steps{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:18px;
+}
+.step{
+ padding:25px;
+ border:1px solid var(--border);
+ background:#151120;
+ border-radius:18px;
+}
+.step-number{
+ width:38px;height:38px;
+ display:grid;place-items:center;
+ border-radius:12px;
+ background:#9d5aff25;
+ color:#d5aaff;
+ font-weight:900;
+}
+.step h3{font-size:16px}
+.step p{font-size:13px;color:var(--muted);line-height:2.2}
+
+/* FAQ */
+.faq-list{max-width:800px;margin:auto}
+.faq-item{
+ border:1px solid var(--border);
+ background:#151120;
+ border-radius:15px;
+ margin-bottom:12px;
+ overflow:hidden;
+}
+.faq-question{
+ width:100%;
+ padding:20px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ text-align:right;
+ background:none;
+ border:0;
+ color:white;
+ font-size:14px;
+ font-weight:800;
+ cursor:pointer;
+}
+.faq-answer{
+ max-height:0;
+ overflow:hidden;
+ transition:max-height .3s;
+}
+.faq-answer p{
+ padding:0 20px 20px;
+ margin:0;
+ color:var(--muted);
+ font-size:13px;
+ line-height:2.4;
+}
+.faq-item.active .faq-answer{max-height:300px}
+.faq-item.active .faq-question span:last-child{transform:rotate(45deg)}
+
+/* FOOTER */
+footer{
+ padding:55px 0 25px;
+ background:#07060d;
+}
+.footer-grid{
+ display:grid;
+ grid-template-columns:1.5fr 1fr 1fr;
+ gap:35px;
+}
+footer p,footer a{
+ color:#948da1;
+ font-size:12px;
+ line-height:2.5;
+}
+footer h3{font-size:15px;color:var(--gold)}
+.footer-links{display:flex;flex-direction:column}
+.copyright{
+ text-align:center;
+ margin-top:35px;
+ border-top:1px solid var(--border);
+ padding-top:20px;
+ color:#696375;
+ font-size:11px;
+}
+.back-top{
+ position:fixed;
+ bottom:20px;
+ left:20px;
+ width:43px;height:43px;
+ border:1px solid #e4bb6a60;
+ border-radius:13px;
+ background:#171123;
+ color:var(--gold);
+ cursor:pointer;
+ display:none;
+ z-index:500;
+}
+
+/* MOBILE */
+@media(max-width:850px){
+ .nav-links{
+  display:none;
+  position:absolute;
+  top:76px;
+  right:0;left:0;
+  background:#100d1b;
+  padding:22px;
+  flex-direction:column;
+  border-bottom:1px solid var(--border);
+ }
+ .nav-links.open{display:flex}
+ .menu-btn{display:block}
+ .nav-download{display:none}
+ .hero-grid,.about-grid{grid-template-columns:1fr}
+ .hero{text-align:center}
+ .hero-description{margin:auto}
+ .hero-actions{justify-content:center}
+ .hero-art{min-height:350px}
+ .features-grid{grid-template-columns:repeat(2,1fr)}
+ .season-grid{grid-template-columns:repeat(3,1fr)}
+ .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:540px){
+ section{padding:65px 0}
+ .hero{padding:50px 0}
+ .hero-art{min-height:290px}
+ .dino{font-size:120px}
+ .stats-grid{gap:8px}
+ .stat{padding:16px 5px}
+ .stat strong{font-size:20px}
+ .stat span{font-size:10px}
+ .features-grid{grid-template-columns:1fr}
+ .season-grid{grid-template-columns:repeat(2,1fr)}
+ .steps{grid-template-columns:1fr}
+ .competition{padding:25px 16px}
+ .competition h2{font-size:24px}
+ .download-box{padding:25px 15px}
+ .download-box h2{font-size:27px}
+ .footer-grid{grid-template-columns:1fr}
+ .about-text h2{font-size:27px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{
+  scroll-behavior:auto!important;
+  animation:none!important;
+  transition:none!important;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg-glow glow1"></div>
+<div class="bg-glow glow2"></div>
+
+<header>
+ <div class="container nav">
+
+  <a href="#home" class="brand">
+   <span class="brand-icon">🏁</span>
+   <span>دنیای <span class="gold">سرعت</span></span>
+  </a>
+
+  <nav class="nav-links" id="navLinks">
+   <a href="#home">خانه</a>
+   <a href="#about">معرفی بازی</a>
+   <a href="#features">امکانات</a>
+   <a href="#seasons">دنیای بازی</a>
+   <a href="#competition">رقابت‌ها</a>
+   <a href="#faq">سؤالات متداول</a>
+  </nav>
+
+  <a href="#download" class="nav-download">⬇ دانلود بازی</a>
+
+  <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button>
+
+ </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="home">
+ <div class="container hero-grid">
+
+  <div>
+
+   <div class="pill">✦ به دنیای هیجان خوش آمدی</div>
+
+   <h1>
+    آماده‌ای وارد<br>
+    <span class="gradient-text">دنیای سرعت</span><br>
+    بشی؟
+   </h1>
+
+   <p class="hero-description">
+    در بازی دنیای سرعت یا Dino Rush، وارد یک ماجراجویی هیجان‌انگیز شو!
+    از موانع عبور کن، پرش‌های دقیق انجام بده، رکوردهای جدید ثبت کن
+    و برای رسیدن به جایگاه قهرمان تلاش کن.
+   </p>
+
+   <div class="hero-actions">
+    <a href="#download" class="btn btn-gold">
+     ⬇ دانلود و نصب بازی
+    </a>
+    <a href="#features" class="btn btn-outline">
+     مشاهده امکانات
+    </a>
+   </div>
+
+   <p class="hero-note">
+    مخصوص دستگاه‌های اندرویدی · بازی Dino Rush
+   </p>
+
+  </div>
+
+  <div class="hero-art" aria-label="تصویر نمادین بازی دنیای سرعت">
+   <div class="speed-line" style="top:30%"></div>
+   <div class="speed-line" style="top:65%;animation-delay:1s"></div>
+   <div class="dino">🦖</div>
+   <div class="art-label">
+    <strong>DINO RUSH</strong>
+    <span>RUN · JUMP · BREAK RECORDS</span>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- STATS -->
+<div class="container stats">
+ <div class="stats-grid">
+  <div class="stat">
+   <strong>🏆</strong>
+   <span>ثبت رکوردهای شخصی</span>
+  </div>
+  <div class="stat">
+   <strong>🌍</strong>
+   <span>محیط‌های متنوع بازی</span>
+  </div>
+  <div class="stat">
+   <strong>👑</strong>
+   <span>رقابت هفتگی بازیکنان</span>
+  </div>
+ </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+ <div class="container about-grid">
+
+  <div class="about-visual">
+   <span>🦖</span>
+  </div>
+
+  <div class="about-text">
+   <div class="pill">درباره بازی</div>
+
+   <h2>
+    فقط یک بازی نیست؛
+    <span class="gradient-text">یک رقابت برای قهرمانی است!</span>
+   </h2>
+
+   <p>
+    دنیای سرعت یک بازی آرکید با سبک دونده بی‌پایان است.
+    بازیکن باید با کنترل دایناسور از موانع عبور کند و تا جای ممکن
+    امتیاز بیشتری به دست بیاورد.
+   </p>
+
+   <p>
+    با پیشرفت در بازی، سرعت و چالش‌ها بیشتر می‌شوند.
+    می‌توانی رکورد شخصی خودت را بهتر کنی و در جدول امتیازات
+    آنلاین با بازیکنان دیگر رقابت کنی.
+   </p>
+
+   <ul class="check-list">
+    <li>گیم‌پلی سریع و هیجان‌انگیز</li>
+    <li>امکان انتخاب درجه سختی</li>
+    <li>ثبت بهترین رکورد شخصی</li>
+    <li>رقابت در جدول امتیازات آنلاین</li>
+   </ul>
+
+  </div>
+ </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+ <div class="container">
+
+  <div class="section-head">
+   <small>GAME FEATURES</small>
+   <h2>امکانات <span class="gradient-text">دنیای سرعت</span></h2>
+   <p>
+    قابلیت‌های مختلف بازی را کشف کن و برای رسیدن به بالاترین رکورد آماده شو.
+   </p>
+  </div>
+
+  <div class="features-grid">
+
+   <article class="feature">
+    <div class="feature-icon">🦖</div>
+    <h3>گیم‌پلی دایناسوری</h3>
+    <p>
+     دایناسور خودت را کنترل کن، از موانع عبور کن و تا جایی که می‌توانی
+     به مسیرت ادامه بده.
+    </p>
+   </article>
+
+   <article class="feature">
+    <div class="feature-icon">⬆️</div>
+    <h3>پرش و سر خوردن</h3>
+    <p>
+     برای عبور از چالش‌ها از پرش و سر خوردن استفاده کن و زمان‌بندی
+     حرکاتت را بهتر کن.
+    </p>
+   </article>
+
+   <article class="feature">
+    <div class="feature-icon">🛡️</div>
+    <h3>قدرت سپر محافظ</h3>
+    <p>
+     سپر محافظ را دریافت کن تا برای مدت ۱۰ ثانیه از محافظت آن استفاده کنی.
+    </p>
+   </article>
+
+   <article class="feature">
+    <div class="feature-icon">🏆</div>
+    <h3>رکورد شخصی</h3>
+    <p>
+     بهترین امتیاز خودت را ثبت کن و تلاش کن در هر مسابقه از رکورد قبلی
+     خودت عبور کنی.
+    </p>
+   </article>
+
+   <article class="feature">
+    <div class="feature-icon">🌐</div>
+    <h3>جدول رکوردهای آنلاین</h3>
+    <p>
+     رکوردهای ثبت‌شده را در جدول آنلاین مشاهده کن و جایگاه خودت را
+     در سطح سختی انتخابی بررسی کن.
+    </p>
+   </article>
+
+   <article class="feature">
+    <div class="feature-icon">⚙️</div>
+    <h3>انتخاب درجه سختی</h3>
+    <p>
+     بازی را با سه سطح آسان، متوسط و سخت تجربه کن و مهارتت را
+     در چالش‌های مختلف بسنج.
+    </p>
+   </article>
+
+   <article class="feature">
+    <div class="feature-icon">🔊</div>
+    <h3>افکت‌های صوتی</h3>
+    <p>
+     صداهای بازی را فعال یا غیرفعال کن و تجربه خودت را مطابق سلیقه‌ات
+     تنظیم کن.
+    </p>
+   </article>
+
+   <article class="feature">
+    <div class="feature-icon">👤</div>
+    <h3>پروفایل بازیکن</h3>
+    <p>
+     نام مستعار خودت را انتخاب کن و تعداد بازی‌ها و بهترین رکوردت
+     را در پروفایل مشاهده کن.
+    </p>
+   </article>
+
+   <article class="feature">
+    <div class="feature-icon">📱</div>
+    <h3>کنترل لمسی و صفحه‌کلید</h3>
+    <p>
+     در گوشی از دکمه‌های لمسی و در کامپیوتر از کلیدهای صفحه‌کلید
+     برای کنترل بازی استفاده کن.
+    </p>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- SEASONS -->
+<section id="seasons">
+ <div class="container">
+
+  <div class="section-head">
+   <small>EXPLORE THE WORLD</small>
+   <h2>در محیط‌های مختلف <span class="gradient-text">ماجراجویی کن</span></h2>
+   <p>
+    مسیر بازی با محیط‌های گوناگون و فضای متفاوت همراه است.
+   </p>
+  </div>
+
+  <div class="season-grid">
+
+   <div class="season">
+    <span>🌳</span>
+    <strong>جنگل</strong>
+   </div>
+
+   <div class="season">
+    <span>🌋</span>
+    <strong>آتشفشان</strong>
+   </div>
+
+   <div class="season">
+    <span>❄️</span>
+    <strong>یخبندان</strong>
+   </div>
+
+   <div class="season">
+    <span>🌌</span>
+    <strong>نئونی</strong>
+   </div>
+
+   <div class="season">
+    <span>🌊</span>
+    <strong>اقیانوس</strong>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+<!-- COMPETITION -->
+<section id="competition">
+ <div class="container">
+
+  <div class="competition">
+
+   <div class="competition-icon">👑</div>
+
+   <h2>جام قهرمان هفتگی</h2>
+
+   <p>
+    فکر می‌کنی می‌تونی بهترین بازیکن هفته بشی؟
+    در رقابت هفتگی دنیای سرعت شرکت کن، امتیاز جمع کن
+    و برای رسیدن به جایگاه اول تلاش کن.
+   </p>
+
+   <div class="prize">
+    🐲 جایزه قهرمان: دایناسور افسانه‌ای اژدهای طلایی
+   </div>
+
+   <p>
+    رقابت هفتگی از دوشنبه تا یکشنبه برگزار می‌شود.
+    قهرمان رسمی هفته جایزه ویژه بازی را آزاد می‌کند.
+   </p>
+
+   <a href="#download" class="btn btn-gold">
+    شروع رقابت
+   </a>
+
+  </div>
+
+ </div>
+</section>
+
+<!-- DOWNLOAD -->
+<section class="download-section" id="download">
+ <div class="container">
+
+  <div class="download-box">
+
+   <div class="download-icon">🏁</div>
+
+   <div class="pill">YOUR ADVENTURE STARTS HERE</div>
+
+   <h2>
+    آماده شروع <span class="gradient-text">دنیای سرعت</span> هستی؟
+   </h2>
+
+   <p>
+    بازی Dino Rush را دانلود کن، وارد مسیر شو و برای شکستن رکوردها
+    آماده باش!
+   </p>
+
+   <div class="download-actions">
+    <a href="./app-unsigned%20(4).apk"
+   download="DonyayeSorat.apk"
+   class="btn btn-gold">
+   ⬇️ دانلود بازی برای اندروید
+</a>
+   </div>
+
+   <p class="download-help">
+    فایل نصب اندروید (APK) · نسخه 1.0.1
+   </p>
+
+   <p class="download-help">
+    پس از دریافت فایل، آن را باز کن و مراحل نصب اندروید را انجام بده.
+   </p>
+
+  </div>
+
+ </div>
+</section>
+
+<!-- INSTALL GUIDE -->
+<section id="install">
+ <div class="container">
+
+  <div class="section-head">
+   <small>INSTALLATION GUIDE</small>
+   <h2>چطور بازی را <span class="gradient-text">نصب کنیم؟</span></h2>
+   <p>در سه مرحله ساده وارد دنیای سرعت شو.</p>
+  </div>
+
+  <div class="steps">
+
+   <article class="step">
+    <div class="step-number">۱</div>
+    <h3>دانلود فایل بازی</h3>
+    <p>
+     روی دکمه دانلود بزن و فایل نصب دنیای سرعت را دریافت کن.
+    </p>
+   </article>
+
+   <article class="step">
+    <div class="step-number">۲</div>
+    <h3>باز کردن فایل</h3>
+    <p>
+     فایل APK دانلودشده را در گوشی خود باز کن.
+    </p>
+   </article>
+
+   <article class="step">
+    <div class="step-number">۳</div>
+    <h3>شروع ماجراجویی</h3>
+    <p>
+     مراحل نصب اندروید را دنبال کن و پس از نصب بازی را اجرا کن.
+    </p>
+   </article>
+
+  </div>
+ </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+ <div class="container">
+
+  <div class="section-head">
+   <small>FAQ</small>
+   <h2>سؤالات <span class="gradient-text">متداول</span></h2>
+   <p>
+    پاسخ سؤالات رایج درباره بازی دنیای سرعت و نحوه نصب آن.
+   </p>
+  </div>
+
+  <div class="faq-list">
+
+   <div class="faq-item">
+    <button class="faq-question">
+     بازی دنیای سرعت چیست؟
+     <span>＋</span>
+    </button>
+    <div class="faq-answer">
+     <p>
+      دنیای سرعت یا Dino Rush یک بازی آرکید دایناسوری است
+      که در آن باید از موانع عبور کنی، امتیاز جمع کنی و رکورد بزنی.
+     </p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     بازی دنیای سرعت برای چه دستگاهی است؟
+     <span>＋</span>
+    </button>
+    <div class="faq-answer">
+     <p>
+      نسخه ارائه‌شده در این سایت فایل APK مخصوص دستگاه‌های اندرویدی است.
+     </p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     چطور دنیای سرعت را دانلود کنم؟
+     <span>＋</span>
+    </button>
+    <div class="faq-answer">
+     <p>
+      از قسمت دانلود بازی روی دکمه دریافت APK بزن و فایل نصب را دریافت کن.
+     </p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     آیا بازی دارای جدول رکورد آنلاین است؟
+     <span>＋</span>
+    </button>
+    <div class="faq-answer">
+     <p>
+      بله، بازی دارای جدول رکوردهای آنلاین در سه سطح آسان، متوسط
+      و سخت است. نمایش اطلاعات آنلاین به اتصال اینترنت وابسته است.
+     </p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     جام قهرمان هفتگی چیست؟
+     <span>＋</span>
+    </button>
+    <div class="faq-answer">
+     <p>
+      یک رقابت هفتگی برای ثبت بهترین امتیاز است که جایزه آن
+      دایناسور افسانه‌ای اژدهای طلایی است.
+     </p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     آیا بازی دارای درجه سختی است؟
+     <span>＋</span>
+    </button>
+    <div class="faq-answer">
+     <p>
+      بله، می‌توانی از بین سه درجه آسان، متوسط و سخت انتخاب کنی.
+     </p>
+    </div>
+   </div>
+
+   <div class="faq-item">
+    <button class="faq-question">
+     آیا می‌توانم رکورد خودم را ذخیره کنم؟
+     <span>＋</span>
+    </button>
+    <div class="faq-answer">
+     <p>
+      بله، بهترین رکورد شخصی و اطلاعات مربوط به تعداد بازی‌ها
+      در پروفایل محلی بازیکن نگهداری می‌شوند.
+     </p>
+    </div>
+   </div>
+
+  </div>
+ </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+ <div class="container">
+
+  <div class="footer-grid">
+
+   <div>
+    <a href="#home" class="brand">
+     <span class="brand-icon">🏁</span>
+     <span>دنیای <span class="gold">سرعت</span></span>
+    </a>
+
+    <p>
+     دنیای سرعت، خانه بازی Dino Rush.
+     وارد مسیر شو، رکورد بزن و برای قهرمانی تلاش کن.
+    </p>
+   </div>
+
+   <div>
+    <h3>دسترسی سریع</h3>
+    <div class="footer-links">
+     <a href="#about">معرفی بازی</a>
+     <a href="#features">امکانات بازی</a>
+     <a href="#competition">جام هفتگی</a>
+     <a href="#download">دانلود بازی</a>
+    </div>
+   </div>
+
+   <div>
+    <h3>راهنما</h3>
+    <div class="footer-links">
+     <a href="#install">راهنمای نصب</a>
+     <a href="#faq">سؤالات متداول</a>
+     <a href="#home">صفحه اصلی</a>
+    </div>
+   </div>
+
+  </div>
+
+  <div class="copyright">
+   © 2026 دنیای سرعت | تمامی حقوق محفوظ است.
+   <br>
+   ساخته شده برای طرفداران Dino Rush 🏁
+  </div>
+
+ </div>
+</footer>
+
+<button class="back-top" id="backTop" aria-label="بازگشت به بالا">↑</button>
+
+<script>
+"use strict";
+
+// منوی موبایل
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+ navLinks.classList.toggle("open");
+});
+
+navLinks.querySelectorAll("a").forEach(link=>{
+ link.addEventListener("click",()=>{
+  navLinks.classList.remove("open");
+ });
+});
+
+// سؤالات متداول
+document.querySelectorAll(".faq-question").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const item=button.parentElement;
+
+  document.querySelectorAll(".faq-item").forEach(other=>{
+   if(other!==item) other.classList.remove("active");
+  });
+
+  item.classList.toggle("active");
+ });
+});
+
+// دکمه بازگشت به بالا
+const backTop=document.getElementById("backTop");
+
+window.addEventListener("scroll",()=>{
+ backTop.style.display=window.scrollY>500?"block":"none";
+},{passive:true});
+
+backTop.addEventListener("click",()=>{
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+
+// پیام در صورت نبود فایل دانلود
+document.getElementById("downloadBtn").addEventListener("click",function(e){
+ // اگر فایل در کنار index.html قرار نگرفته باشد،
+ // مرورگر فایل را پیدا نمی‌کند.
+ console.log("Donyaye Sorat APK download requested");
+});
+</script>
+
+</body>
+</html>

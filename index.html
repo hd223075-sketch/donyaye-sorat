@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>دنیای سرعت | Dino Rush</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:14px;background:radial-gradient(ellipse at top,#263b60,#101827 75%);color:#f5f7ff;font-family:Tahoma,Arial,sans-serif;text-align:center}
+.container{max-width:950px;margin:auto}
+h1{color:#ffd166;font-size:clamp(26px,5vw,42px)}
+.subtitle{color:#bdc9df}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.hud-card{padding:12px 4px;border:1px solid #ffffff20;border-radius:13px;background:#172338}
+.hud-card span{display:block;color:#bdc9df;font-size:12px;margin-bottom:7px}
+.hud-card strong{color:#ffd166;font-size:clamp(14px,3vw,21px)}
+.game-box{position:relative;overflow:hidden;border:2px solid #ffffff30;border-radius:16px}
+canvas{display:block;width:100%;height:auto;aspect-ratio:900/360;touch-action:manipulation}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:15px;background:#101827bb}
+.overlay[hidden]{display:none}
+.overlay h2{margin:0;color:#ffd166;font-size:clamp(22px,5vw,36px)}
+.overlay p{line-height:1.9;font-size:14px}
+.buttons{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+button{min-height:48px;padding:9px 4px;border:0;border-radius:12px;font-family:inherit;font-weight:bold;cursor:pointer}
+.primary{background:linear-gradient(135deg,#ffe29a,#ffb703);color:#101827}
+.jump-button{background:linear-gradient(135deg,#9af7bd,#38d98a);color:#102018}
+.secondary{background:#334866;color:white}
+.hint{color:#bac7db;font-size:13px;line-height:2}
+.settings{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.settings input,.settings select{min-height:42px;border:1px solid #ffffff35;border-radius:10px;padding:8px 12px;background:#172338;color:#fff;font:inherit;max-width:190px}
+.leaderboard{margin:18px auto;padding:15px;max-width:620px;border:1px solid #ffffff25;border-radius:15px;background:#172338;text-align:right}
+.leaderboard h2{text-align:center;color:#ffd166;margin:0 0 12px}
+.level-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
+.level-tabs button{background:#334866;color:#fff}
+.level-tabs button.active{background:#ffd166;color:#172338}
+.leaderboard ol{padding-right:28px;line-height:2.1;min-height:50px}
+.online-status{text-align:center;color:#bdc9df;font-size:12px;line-height:1.8}
+.profile{margin:16px auto;padding:15px;max-width:620px;border:1px solid #ffffff25;border-radius:15px;background:#172338;text-align:right}
+.profile h2{text-align:center;color:#ffd166;margin:0 0 12px}
+.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.profile-stat{background:#22334d;border-radius:11px;padding:12px 6px;text-align:center}
+.profile-stat span{display:block;color:#bdc9df;font-size:12px;margin-bottom:7px}
+.profile-stat strong{color:#ffd166;font-size:18px}
+.my-rank{margin:12px 0 0;padding:10px;border-radius:10px;background:#263b60;text-align:center;color:#ffe29a;font-weight:bold}
+.my-row{color:#ffd166;font-weight:bold}
+.weekly-panel{border-color:#ffd16680}.weekly-panel h2{color:#ffd166}.weekly-panel h3{margin:16px 0 8px}
+.golden-status{margin:10px 0 0;padding:12px;border:1px solid #e8ad2260;border-radius:12px;background:linear-gradient(135deg,#3b2b15,#192438);color:#ffe29a;text-align:center;font-weight:bold;line-height:1.9}
+button:disabled{opacity:.55;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #72f7ff;outline-offset:2px}
+@media(max-width:420px){.profile-grid{grid-template-columns:1fr}}
+@media(max-width:520px){body{padding:8px}.buttons{grid-template-columns:repeat(2,1fr)}}
+
+/* پنجره آپدیت */
+.update-box{
+ position:fixed;inset:0;z-index:99999;
+ background:#080e1beF;display:none;
+ align-items:center;justify-content:center;padding:18px
+}
+.update-card{
+ width:100%;max-width:390px;padding:22px;
+ border:1px solid #ffd16680;border-radius:20px;
+ background:#172338;box-shadow:0 15px 50px #0009
+}
+.update-card h2{color:#ffd166;margin-top:0}
+.update-card p{color:#d5deef;line-height:2;font-size:14px}
+.update-progress{height:13px;background:#334866;border-radius:20px;overflow:hidden;margin:16px 0}
+.update-progress div{height:100%;width:0;background:linear-gradient(90deg,#38d98a,#72f7ff);transition:width .2s}
+.update-percent{color:#ffe29a!important;font-weight:bold}
+.update-card button{width:100%;margin-top:9px}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>🏁 دنیای سرعت</h1>
+<p class="subtitle">DINO RUSH · از موانع عبور کن و رکورد بزن!</p>
+
+<div class="hud">
+ <div class="hud-card"><span>🏆 امتیاز</span><strong id="score">۰</strong></div>
+ <div class="hud-card"><span>⭐ رکورد</span><strong id="best">۰</strong></div>
+ <div class="hud-card"><span>🌍 فصل بازی</span><strong id="season">جنگل</strong></div>
+</div>
+
+<div class="settings">
+ <label for="playerName">نام بازیکن:</label>
+ <input id="playerName" maxlength="16" placeholder="نام مستعار" autocomplete="nickname">
+ <button class="secondary" id="saveName" type="button">ثبت نام</button>
+ <label for="difficulty">درجه سختی:</label>
+ <select id="difficulty">
+  <option value="easy">آسان</option>
+  <option value="normal" selected>متوسط</option>
+  <option value="hard">سخت</option>
+ </select>
+</div>
+
+<div class="game-box">
+ <canvas id="game" width="900" height="360"></canvas>
+ <div class="overlay" id="overlay">
+  <h2 id="overlayTitle">آماده‌ای؟ 🚀</h2>
+  <p id="overlayText">بپر، از موانع رد شو و رکوردت رو بشکن!</p>
+  <button class="primary" id="overlayStart">▶️ شروع بازی</button>
+ </div>
+</div>
+
+<div class="buttons">
+ <button class="primary" id="start">▶️ شروع / ادامه</button>
+ <button class="jump-button" id="jump">⬆️ پرش</button>
+ <button class="secondary" id="pause">⏸️ توقف</button>
+ <button class="secondary" id="restart">🔄 شروع دوباره</button>
+ <button class="secondary" id="slide">↘️ سر خوردن</button>
+ <button class="secondary" id="soundToggle" type="button">🔊 صدا: روشن</button>
+</div>
+
+<section class="profile">
+ <h2>👤 پروفایل بازیکن</h2>
+ <div class="profile-grid">
+  <div class="profile-stat"><span>نام بازیکن</span><strong id="profileName">مهمان</strong></div>
+  <div class="profile-stat"><span>تعداد بازی‌ها</span><strong id="profileGames">۰</strong></div>
+  <div class="profile-stat"><span>بهترین رکورد من</span><strong id="profileBest">۰</strong></div>
+ </div>
+ <div class="my-rank" id="myRank">برای دیدن رتبه آنلاین، نامت را ثبت کن.</div>
+</section>
+
+<section class="leaderboard">
+ <h2>🏆 جدول رکوردهای آنلاین</h2>
+ <div class="level-tabs">
+  <button type="button" data-level="easy">آسان</button>
+  <button type="button" data-level="normal" class="active">متوسط</button>
+  <button type="button" data-level="hard">سخت</button>
+ </div>
+ <ol id="leaderboardList"><li>در حال دریافت رکوردها...</li></ol>
+ <p class="online-status" id="onlineStatus">در حال اتصال به جدول آنلاین...</p>
+ <button class="secondary" id="refreshLeaderboard" type="button">🔄 تازه‌سازی جدول</button>
+</section>
+
+<section class="leaderboard weekly-panel">
+ <h2>👑 جام قهرمان هفتگی</h2>
+ <p class="online-status">هر هفته از دوشنبه تا یکشنبه؛ نفر اول برای همیشه دایناسور افسانه‌ای اژدهای طلایی را آزاد می‌کند.</p>
+ <div class="profile-grid">
+  <div class="profile-stat"><span>پیشتاز این هفته</span><strong id="weeklyLeader">در حال بررسی...</strong></div>
+  <div class="profile-stat"><span>بیشترین امتیاز</span><strong id="weeklyScore">۰</strong></div>
+  <div class="profile-stat"><span>جایزه قهرمان</span><strong>🐲 اژدهای طلایی</strong></div>
+ </div>
+ <p class="my-rank" id="weeklyMessage">برای شرکت در جام هفتگی، نام بازیکنت را ثبت کن و رکورد بزن.</p>
+ <p class="golden-status" id="goldenDinoStatus">🐉 دایناسور طلایی با قهرمانی رسمی هفتگی آزاد می‌شود.</p>
+ <h3 style="text-align:center;color:#ffe29a">قهرمان هفتهٔ گذشته</h3>
+ <p id="lastChampion" class="online-status">هنوز اطلاعاتی ثبت نشده است.</p>
+</section>
+
+<p class="hint">
+ کامپیوتر: Space یا فلش بالا برای پرش، فلش پایین برای سر خوردن، P یا Esc برای توقف<br>
+ موبایل: دکمه‌های پرش و سر خوردن را لمس کن<br>
+ 🛡️ سپر را بگیر تا ۱۰ ثانیه محافظت شوی! بازی هنگام خروج از صفحه خودکار متوقف می‌شود.
+</p>
+</div>
+
+<!-- پنجره آپدیت -->
+<div class="update-box" id="updateBox">
+ <div class="update-card">
+  <h2>🚀 آپدیت جدید دنیای سرعت!</h2>
+  <p id="updateDescription">یک نسخه جدید برای بازی منتشر شده است.</p>
+  <div class="update-progress"><div id="updateBar"></div></div>
+  <p class="update-percent" id="updatePercent">آماده دانلود</p>
+  <button class="primary" id="downloadUpdate">⬇️ دانلود و نصب آپدیت</button>
+  <button class="secondary" id="closeUpdate">بعداً</button>
+ </div>
+</div>
+
+<script>
+"use strict";
+
+// تنظیمات اصلی
+const SUPABASE_URL = "https://ptqgzijynxigdtoxakgl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_qGHiuKQBfKGHW_UUCqSVOg_pmMHn871";
+
+const APP_VERSION_CODE = 10001;
+const APP_VERSION_NAME = "1.0.1";
+
+let db = null;
+let selectedBoardLevel = "normal";
+let scoreWasSent = false;
+let gameCount = 0;
+let ownsGoldenDino = false;
+let isStarting = false;
+let soundEnabled = true;
+let audioContext = null;
+
+let availableUpdate = null;
+let updateDownloading = false;
+
+try { soundEnabled = localStorage.getItem("dinoRushSound") !== "off"; } catch(e) {}
+try { gameCount = Number(localStorage.getItem("dinoRushGamesPlayed")) || 0; } catch(e) {}
+
+const $ = id => document.getElementById(id);
+
+function onlineStatus(message){
+ const el=$("onlineStatus");
+ if(el)el.textContent=message;
+}
+
+function formatNumber(n){
+ return Math.floor(n).toLocaleString("fa-IR");
+}
+
+// =============================
+// سیستم آپدیت
+// =============================
+
+async function checkForUpdates(){
+ if(!db)return;
+
+ try{
+  const {data,error}=await db
+   .from("app_updates")
+   .select("version_code,version_name,apk_url,release_notes,force_update")
+   .eq("active",true)
+   .order("version_code",{ascending:false})
+   .limit(1);
+
+  if(error)throw error;
+  if(!data||!data.length)return;
+
+  const latest=data[0];
+
+  if(Number(latest.version_code)<=APP_VERSION_CODE)return;
+  if(!latest.apk_url)return;
+
+  availableUpdate=latest;
+
+  $("updateDescription").textContent=
+   "نسخه جدید "+latest.version_name+
+   (latest.release_notes?" | "+latest.release_notes:"");
+
+  $("updateBox").style.display="flex";
+  $("updateBar").style.width="0%";
+  $("updatePercent").textContent="آماده دانلود";
+
+  $("closeUpdate").style.display=
+   latest.force_update?"none":"block";
+
+ }catch(error){
+  console.warn("Update check failed:",error);
+ }
+}
+
+async function downloadLatestUpdate(){
+ if(!availableUpdate||updateDownloading)return;
+
+ updateDownloading=true;
+
+ const button=$("downloadUpdate");
+ const bar=$("updateBar");
+ const percent=$("updatePercent");
+
+ button.disabled=true;
+ button.textContent="در حال دانلود...";
+
+ try{
+  const response=await fetch(availableUpdate.apk_url);
+
+  if(!response.ok)throw new Error("Download failed");
+
+  const total=Number(response.headers.get("content-length"))||0;
+  let received=0;
+  const chunks=[];
+
+  if(response.body&&response.body.getReader){
+   const reader=response.body.getReader();
+
+   while(true){
+    const {done,value}=await reader.read();
+    if(done)break;
+
+    chunks.push(value);
+    received+=value.length;
+
+    if(total>0){
+     const progress=Math.min(100,Math.round(received/total*100));
+     bar.style.width=progress+"%";
+     percent.textContent="دانلود: "+progress+"٪";
+    }else{
+     percent.textContent="در حال دریافت فایل...";
+    }
+   }
+  }else{
+   const blob=await response.blob();
+   chunks.push(blob);
+  }
+
+  const apkBlob=new Blob(chunks,{
+   type:"application/vnd.android.package-archive"
+  });
+
+  if(apkBlob.size<100000){
+   throw new Error("Invalid APK file");
+  }
+
+  const apkUrl=URL.createObjectURL(apkBlob);
+
+  // پل Native در صورت وجود
+  if(window.Android&&typeof window.Android.installApk==="function"){
+   window.Android.installApk(apkUrl);
+   percent.textContent="درخواست نصب ارسال شد.";
+   button.textContent="درخواست نصب ارسال شد ✓";
+  }else{
+   const link=document.createElement("a");
+   link.href=apkUrl;
+   link.download="DonyayeSorat_Update.apk";
+   document.body.appendChild(link);
+   link.click();
+   link.remove();
+
+   percent.textContent="دانلود تمام شد؛ فایل را باز کن و نصب را تأیید کن.";
+   button.textContent="دانلود انجام شد ✓";
+  }
+
+ }catch(error){
+  console.error("Update download error:",error);
+  percent.textContent="دانلود ناموفق بود؛ اینترنت را بررسی کن.";
+  button.disabled=false;
+  button.textContent="تلاش دوباره";
+  updateDownloading=false;
+ }
+}
+
+$("downloadUpdate").addEventListener("click",downloadLatestUpdate);
+
+$("closeUpdate").addEventListener("click",()=>{
+ if(availableUpdate&&availableUpdate.force_update)return;
+ $("updateBox").style.display="none";
+});
+
+// بررسی مجدد آپدیت
+$("refreshLeaderboard").addEventListener("dblclick",checkForUpdates);
+
+// =============================
+// صدا
+// =============================
+
+function playTone(kind="jump"){
+ if(!soundEnabled)return;
+
+ try{
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return;
+
+  if(!audioContext)audioContext=new AudioContextClass();
+  if(audioContext.state==="suspended")audioContext.resume();
+
+  const settings={
+   jump:[430,650,.09,"sine"],
+   shield:[620,980,.18,"triangle"],
+   hit:[190,75,.22,"sawtooth"],
+   record:[740,1180,.28,"sine"]
+  }[kind]||[440,660,.1,"sine"];
+
+  const osc=audioContext.createOscillator();
+  const gain=audioContext.createGain();
+  const now=audioContext.currentTime;
+
+  osc.type=settings[3];
+  osc.frequency.setValueAtTime(settings[0],now);
+  osc.frequency.exponentialRampToValueAtTime(Math.max(35,settings[1]),now+settings[2]);
+
+  gain.gain.setValueAtTime(.0001,now);
+  gain.gain.exponentialRampToValueAtTime(.075,now+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+settings[2]);
+
+  osc.connect(gain);
+  gain.connect(audioContext.destination);
+  osc.start(now);
+  osc.stop(now+settings[2]+.02);
+ }catch(e){}
+}
+
+function toggleSound(){
+ soundEnabled=!soundEnabled;
+ try{localStorage.setItem("dinoRushSound",soundEnabled?"on":"off");}catch(e){}
+ $("soundToggle").textContent=soundEnabled?"🔊 صدا: روشن":"🔇 صدا: خاموش";
+ if(soundEnabled)playTone("record");
+}
+
+// =============================
+// اتصال Supabase
+// =============================
+
+const sbScript=document.createElement("script");
+sbScript.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2";
+
+sbScript.onload=()=>{
+ try{
+  db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  loadLeaderboard();
+  loadWeeklyCompetition();
+  checkForUpdates();
+ }catch(error){
+  onlineStatus("اتصال آنلاین برقرار نشد.");
+ }
+};
+
+sbScript.onerror=()=>{
+ onlineStatus("کتابخانه آنلاین بارگذاری نشد؛ اینترنت را بررسی کن.");
+};
+
+document.head.appendChild(sbScript);
+
+// =============================
+// اطلاعات بازی
+// =============================
+
+const canvas=$("game");
+const ctx=canvas.getContext("2d");
+const W=900,H=360,groundY=292;
+
+const seasons=[
+ {name:"جنگل",sky:"#c9f0ff",ground:"#64a85b",dark:"#387344",mountain:"#92c6a1",obstacle:"#326548",accent:"#d4ff8c"},
+ {name:"آتشفشان",sky:"#4c2433",ground:"#563c40",dark:"#30252e",mountain:"#7a3d43",obstacle:"#ff8a3d",accent:"#ffcc66"},
+ {name:"یخبندان",sky:"#dceeff",ground:"#a7d6ef",dark:"#6b9fbf",mountain:"#f4fbff",obstacle:"#4e7fa6",accent:"#ffffff"},
+ {name:"نئونی",sky:"#17163e",ground:"#34265c",dark:"#17122f",mountain:"#52428c",obstacle:"#ff4fd8",accent:"#5ffff2"},
+ {name:"اقیانوس",sky:"#a5e7f4",ground:"#389d9c",dark:"#226f7b",mountain:"#70c8d6",obstacle:"#246b75",accent:"#e0ffff"}
+];
+
+let state="ready",score=0,best=0,speed=6,lastTime=0,raf=0,spawnTimer=0,animationTime=0;
+let shieldTime=0,shieldFlash=0,slideTime=0,isSliding=false,surpriseTime=0,victoryTime=0,lastSeason=-1,nextShieldScore=400,shieldNumber=0;
+
+let clouds=[],obstacles=[],shields=[],particles=[],stars=[];
+
+try{best=Number(localStorage.getItem("dinoRushBest"))||0;}catch(e){}
+
+const player={
+ x:105,y:groundY-52,w:43,h:52,vy:0,
+ onGround:true,jumpPower:-15,blinkTimer:100,blinkClosed:false
+};
+
+function random(min,max){return Math.random()*(max-min)+min;}
+function seasonIndex(){return Math.floor(score/10000)%seasons.length;}
+function getSavedName(){try{return (localStorage.getItem("dinoRushPlayerName")||"").trim();}catch(e){return "";}}
+
+function updateProfile(){
+ const name=getSavedName();
+ $("profileName").textContent=name||"مهمان";
+ $("profileGames").textContent=formatNumber(gameCount);
+ $("profileBest").textContent=formatNumber(best);
+
+ if(!name)$("myRank").textContent="برای شرکت در رقابت آنلاین، نامت را ثبت کن.";
+}
+
+function savePlayerName(){
+ const input=$("playerName");
+
+ if(getSavedName()){
+  input.value=getSavedName();
+  input.disabled=true;
+  $("saveName").disabled=true;
+  return;
+ }
+
+ const name=input.value.trim().replace(/[<>]/g,"").slice(0,16);
+
+ if(!name){
+  onlineStatus("اول نامت را وارد کن.");
+  return;
+ }
+
+ try{
+  localStorage.setItem("dinoRushPlayerName",name);
+ }catch(e){
+  onlineStatus("ذخیره نام در این مرورگر ممکن نیست.");
+  return;
+ }
+
+ input.value=name;
+ input.disabled=true;
+ $("saveName").disabled=true;
+ $("saveName").textContent="ثبت شد ✓";
+
+ onlineStatus("نامت ذخیره شد؛ از این به بعد خودکار استفاده می‌شود.");
+ updateProfile();
+ loadLeaderboard();
+ loadWeeklyCompetition();
+}
+
+// =============================
+// جدول آنلاین
+// =============================
+
+async function loadLeaderboard(){
+ const list=$("leaderboardList");
+ if(!list)return;
+
+ if(!db){
+  list.innerHTML="<li>در حال اتصال به سرویس آنلاین...</li>";
+  onlineStatus("برای دریافت جدول، اتصال اینترنت لازم است.");
+  return;
+ }
+
+ list.innerHTML="<li>در حال دریافت رکوردها...</li>";
+
+ try{
+  const {data,error}=await db
+   .from("leaderboard")
+   .select("player_name,score,difficulty")
+   .eq("difficulty",selectedBoardLevel)
+   .order("score",{ascending:false});
+
+  if(error)throw error;
+
+  const bestByPlayer=new Map();
+
+  (data||[]).forEach(row=>{
+   const key=(row.player_name||"بازیکن").toLocaleLowerCase();
+   if(!bestByPlayer.has(key)||Number(row.score)>Number(bestByPlayer.get(key).score)){
+    bestByPlayer.set(key,row);
+   }
+  });
+
+  const rows=[...bestByPlayer.values()].sort((a,b)=>Number(b.score)-Number(a.score));
+  const myName=getSavedName().toLocaleLowerCase();
+  const myIndex=rows.findIndex(row=>(row.player_name||"").toLocaleLowerCase()===myName);
+
+  $("myRank").textContent=myName?
+   (myIndex>=0?`رتبه آنلاین تو در این سطح: ${formatNumber(myIndex+1)} از ${formatNumber(rows.length)} بازیکن`:"هنوز در این سطح رکوردی ثبت نکردی.")
+   :"برای شرکت در رقابت آنلاین، نامت را ثبت کن.";
+
+  list.innerHTML="";
+
+  if(!rows.length)list.innerHTML="<li>هنوز رکوردی در این سطح ثبت نشده است.</li>";
+
+  rows.forEach((row,index)=>{
+   const li=document.createElement("li");
+   li.textContent=`${index+1}. ${row.player_name} — ${formatNumber(row.score)} امتیاز`;
+   if((row.player_name||"").toLocaleLowerCase()===myName)li.className="my-row";
+   list.appendChild(li);
+  });
+
+  onlineStatus("جدول آنلاین سطح "+(selectedBoardLevel==="easy"?"آسان":selectedBoardLevel==="hard"?"سخت":"متوسط")+" به‌روز شد.");
+
+ }catch(error){
+  list.innerHTML="<li>دریافت جدول ناموفق بود.</li>";
+  onlineStatus("خطای جدول؛ ستون‌ها و Policies را در Supabase بررسی کن.");
+ }
+}
+
+// =============================
+// جام هفتگی
+// =============================
+
+function getUtcWeekStart(date=new Date()){
+ const d=new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth(),date.getUTCDate()));
+ const day=(d.getUTCDay()+6)%7;
+ d.setUTCDate(d.getUTCDate()-day);
+ return d;
+}
+
+function dateFa(iso){
+ return new Date(iso).toLocaleDateString("fa-IR-u-ca-gregory",{
+  year:"numeric",month:"long",day:"numeric",timeZone:"UTC"
+ });
+}
+
+async function loadWeeklyCompetition(){
+ const leaderEl=$("weeklyLeader");
+ const scoreEl=$("weeklyScore");
+ const messageEl=$("weeklyMessage");
+ const championEl=$("lastChampion");
+ const rewardEl=$("goldenDinoStatus");
+
+ if(!db){
+  leaderEl.textContent="آفلاین";
+  rewardEl.textContent="برای بررسی جایزه قهرمان، اتصال به سرور لازم است.";
+  return;
+ }
+
+ try{
+  const {error:finalizeError}=await db.rpc("finalize_weekly_champion");
+  if(finalizeError)console.warn("Weekly finalization:",finalizeError.message);
+
+  const now=new Date();
+  const start=getUtcWeekStart(now);
+  const end=new Date(start);
+  end.setUTCDate(end.getUTCDate()+7);
+
+  const {data,error}=await db
+   .from("leaderboard")
+   .select("player_name,score,created_at")
+   .gte("created_at",start.toISOString())
+   .lt("created_at",end.toISOString())
+   .order("score",{ascending:false});
+
+  if(error)throw error;
+
+  const bestByPlayer=new Map();
+
+  (data||[]).forEach(r=>{
+   const k=(r.player_name||"").trim().toLocaleLowerCase();
+   if(!k)return;
+   const old=bestByPlayer.get(k);
+   if(!old||Number(r.score)>Number(old.score))bestByPlayer.set(k,r);
+  });
+
+  const rows=[...bestByPlayer.values()].sort((a,b)=>Number(b.score)-Number(a.score));
+  const top=rows[0];
+  const my=getSavedName().trim().toLocaleLowerCase();
+
+  leaderEl.textContent=top?top.player_name:"هنوز کسی نیست";
+  scoreEl.textContent=top?formatNumber(top.score):"۰";
+
+  const {data:champions,error:champError}=await db
+   .from("weekly_champions")
+   .select("week_start,player_name,score")
+   .order("week_start",{ascending:false});
+
+  if(champError)throw champError;
+
+  const championRows=champions||[];
+  const latestChampion=championRows[0];
+
+  championEl.textContent=latestChampion?
+   `🏆 ${latestChampion.player_name} — ${formatNumber(latestChampion.score)} امتیاز (هفتهٔ شروع‌شده در ${dateFa(latestChampion.week_start)})`
+   :"هنوز قهرمانی ثبت نشده است.";
+
+  ownsGoldenDino=!!my&&championRows.some(c=>(c.player_name||"").trim().toLocaleLowerCase()===my);
+
+  if(ownsGoldenDino){
+   rewardEl.textContent="👑 تبریک! دایناسور طلایی افسانه‌ای برای همیشه به پروفایل این بازیکن تعلق دارد.";
+  }else if(!my){
+   rewardEl.textContent="برای شرکت در جام هفتگی و دریافت جایزه، ابتدا نام بازیکنت را ثبت کن.";
+  }else if(top&&(top.player_name||"").trim().toLocaleLowerCase()===my){
+   rewardEl.textContent="🔥 فعلاً صدرنشین هستی! پس از پایان هفته و ثبت قطعی قهرمان توسط سرور، جایزه آزاد می‌شود.";
+  }else{
+   rewardEl.textContent=finalizeError?
+    "🏆 نتیجهٔ هفتگی از سرور دریافت شد؛ ثبت نهایی جایزه به تنظیم تابع مسابقه در Supabase وابسته است."
+    :"🐉 با ثبت بهترین رکورد هفته می‌توانی دایناسور طلایی را برای همیشه آزاد کنی.";
+  }
+
+  messageEl.textContent=!my?
+   "برای شرکت در جام هفتگی، نام بازیکنت را ثبت کن."
+   :(top&&(top.player_name||"").trim().toLocaleLowerCase()===my?
+    "🔥 تو فعلاً پیشتاز این هفته‌ای؛ برای قهرمانی نهایی رکوردت را حفظ کن."
+    :"بهترین رکوردت را ثبت کن تا به صدر جدول برسی!");
+
+  updateProfile();
+  draw();
+
+ }catch(e){
+  leaderEl.textContent="خطا در دریافت";
+  messageEl.textContent="دریافت نتیجهٔ جام هفتگی ناموفق بود.";
+  rewardEl.textContent="وضعیت جایزه فعلاً قابل بررسی نیست؛ اتصال و دسترسی خواندن جدول قهرمانان را بررسی کن.";
+  console.error("Weekly competition error:",e);
+ }
+}
+
+// =============================
+// ثبت رکورد
+// =============================
+
+async function submitScore(){
+ if(scoreWasSent||!db||Math.floor(score)<1)return;
+
+ const name=getSavedName();
+
+ if(!name){
+  onlineStatus("برای ثبت رکورد، اول نامت را ثبت کن.");
+  return;
+ }
+
+ scoreWasSent=true;
+
+ try{
+  const {error}=await db.from("leaderboard").insert({
+   player_name:name,
+   score:Math.floor(score),
+   difficulty:$("difficulty").value
+  });
+
+  if(error)throw error;
+
+  selectedBoardLevel=$("difficulty").value;
+
+  document.querySelectorAll("[data-level]").forEach(button=>{
+   button.classList.toggle("active",button.dataset.level===selectedBoardLevel);
+  });
+
+  await loadLeaderboard();
+  await loadWeeklyCompetition();
+
+  onlineStatus("رکوردت با موفقیت ثبت شد! رتبه‌ات به‌روزرسانی شد.");
+
+ }catch(error){
+  scoreWasSent=false;
+  onlineStatus("ثبت رکورد ناموفق بود؛ دسترسی INSERT و ستون‌ها را بررسی کن.");
+ }
+}
+
+// =============================
+// موتور بازی
+// =============================
+
+function updateHUD(){
+ $("score").textContent=formatNumber(score);
+ $("best").textContent=formatNumber(best);
+ $("season").textContent=seasons[seasonIndex()].name;
+}
+
+function makeClouds(){
+ clouds=[];
+ for(let i=0;i<7;i++){
+  clouds.push({x:random(0,W),y:random(25,140),size:random(20,40),speed:random(.25,.7)});
+ }
+}
+
+function reset(){
+ score=0;
+ speed=6;
+ scoreWasSent=false;
+ spawnTimer=20;
+ animationTime=0;
+ shieldTime=0;
+ shieldFlash=0;
+ slideTime=0;
+ isSliding=false;
+ surpriseTime=0;
+ victoryTime=0;
+ lastSeason=-1;
+ nextShieldScore=400;
+ shieldNumber=0;
+
+ obstacles=[];
+ shields=[];
+ particles=[];
+ stars=[];
+
+ player.y=groundY-player.h;
+ player.vy=0;
+ player.onGround=true;
+ player.blinkTimer=100;
+ player.blinkClosed=false;
+
+ makeClouds();
+ updateHUD();
+}
+
+function startGame(){
+ if(state==="running"||isStarting)return;
+
+ isStarting=true;
+
+ try{
+  if(state==="ready"||state==="over"){
+   if(raf)cancelAnimationFrame(raf);
+   raf=0;
+   reset();
+   gameCount++;
+
+   try{localStorage.setItem("dinoRushGamesPlayed",String(gameCount));}catch(e){}
+   updateProfile();
+  }
+
+  state="running";
+  $("overlay").hidden=true;
+  $("pause").textContent="⏸️ توقف";
+  $("overlayStart").textContent="▶️ ادامه بازی";
+
+  if(raf)cancelAnimationFrame(raf);
+  raf=0;
+  lastTime=0;
+
+  draw();
+  raf=requestAnimationFrame(loop);
+
+ }catch(error){
+  state="ready";
+  $("overlay").hidden=false;
+  onlineStatus("شروع بازی با خطا روبه‌رو شد؛ صفحه را تازه‌سازی کن.");
+  console.error("Game start error:",error);
+ }finally{
+  isStarting=false;
+ }
+}
+
+function burst(x,y,count,color){
+ for(let i=0;i<count;i++){
+  particles.push({
+   x,y,vx:random(-3,3),vy:random(-4,1),
+   life:random(15,32),size:random(2,6),color
+  });
+ }
+}
+
+function jump(){
+ if(state==="ready"||state==="over")startGame();
+ if(state!=="running")return;
+
+ if(player.onGround&&!isSliding){
+  player.vy=player.jumpPower;
+  player.onGround=false;
+  burst(player.x+15,groundY-5,7,seasons[seasonIndex()].accent);
+  playTone("jump");
+ }
+}
+
+function pauseGame(){
+ if(state==="running"){
+  state="paused";
+  if(raf)cancelAnimationFrame(raf);
+  raf=0;
+  lastTime=0;
+
+  $("overlay").hidden=false;
+  $("overlayTitle").textContent="⏸️ بازی متوقف شد";
+  $("overlayText").textContent="هر وقت آماده بودی، ادامه بده!";
+  $("overlayStart").textContent="▶️ ادامه بازی";
+  $("pause").textContent="▶️ ادامه";
+ }else if(state==="paused"){
+  startGame();
+ }
+}
+
+function restartGame(){
+ if(raf)cancelAnimationFrame(raf);
+ raf=0;
+ state="ready";
+
+ $("overlay").hidden=false;
+ $("overlayTitle").textContent="آماده‌ای؟ 🚀";
+ $("overlayText").textContent="بپر، از موانع رد شو و رکوردت رو بشکن!";
+ $("overlayStart").textContent="▶️ شروع بازی";
+ $("pause").textContent="⏸️ توقف";
+
+ startGame();
+}
+
+function gameOver(){
+ state="over";
+
+ if(raf)cancelAnimationFrame(raf);
+ raf=0;
+ lastTime=0;
+
+ playTone("hit");
+
+ best=Math.max(best,Math.floor(score));
+
+ try{localStorage.setItem("dinoRushBest",String(best));}catch(e){}
+
+ updateHUD();
+ updateProfile();
+ submitScore();
+
+ $("overlay").hidden=false;
+ $("overlayTitle").textContent="💥 بازی تمام شد!";
+ $("overlayText").textContent="امتیازت: "+formatNumber(score)+" | رکورد: "+formatNumber(best);
+ $("overlayStart").textContent="🔄 بازی دوباره";
+
+ draw();
+}
+
+function spawnObstacle(){
+ const lava=seasonIndex()===1;
+
+ if(Math.random()<.22){
+  const w=random(58,92);
+  obstacles.push({type:"pit",x:W+10,w,h:15,y:groundY-3,season:seasonIndex()});
+ }else{
+  const h=random(35,65),w=random(25,40);
+  obstacles.push({
+   type:lava&&Math.random()<.5?"lava":"rock",
+   x:W+10,y:groundY-h,w,h,season:seasonIndex()
+  });
+ }
+
+ const mode=$("difficulty").value;
+ const spawnMultiplier=mode==="easy"?1.25:mode==="hard"?.82:1;
+ spawnTimer=random(70,110)/(speed/6)*spawnMultiplier;
+}
+
+function spawnShield(){
+ shields.push({x:W+20,y:groundY-random(48,78),w:28,h:28,phase:random(0,6)});
+}
+
+function update(dt){
+ const step=Math.min(dt/16.67,2.5);
+ animationTime+=step;
+
+ const mode=$("difficulty").value;
+ const multiplier=mode==="easy"?.78:mode==="hard"?1.22:1;
+
+ score+=.16*step*speed;
+ speed=Math.min(mode==="hard"?15:12,(6+score/6000)*multiplier);
+
+ if(seasonIndex()!==lastSeason){
+  lastSeason=seasonIndex();
+  updateHUD();
+ }
+
+ while(score>=nextShieldScore&&shieldNumber<Math.floor(score/10000+1)*10){
+  spawnShield();
+  shieldNumber++;
+
+  const withinBlock=shieldNumber%10;
+
+  if(withinBlock===0){
+   nextShieldScore=(Math.floor(score/10000)+1)*10000+random(250,700);
+  }else{
+   nextShieldScore=Math.floor(shieldNumber/10)*10000+withinBlock*1000+random(-180,180);
+  }
+
+  if(shields.length>12)shields.shift();
+ }
+
+ for(const c of clouds){
+  c.x-=c.speed*step;
+  if(c.x< -100){
+   c.x=W+70;
+   c.y=random(25,140);
+  }
+ }
+
+ player.blinkTimer-=step;
+
+ if(player.blinkTimer<=0){
+  player.blinkClosed=!player.blinkClosed;
+  player.blinkTimer=player.blinkClosed?3:random(90,160);
+ }
+
+ if(shieldTime>0)shieldTime=Math.max(0,shieldTime-dt);
+ if(shieldFlash>0)shieldFlash-=step;
+ if(surpriseTime>0)surpriseTime-=step;
+ if(victoryTime>0)victoryTime-=step;
+
+ if(isSliding){
+  slideTime-=step;
+  if(slideTime<=0)isSliding=false;
+ }
+
+ player.vy+=.72*step;
+ player.y+=player.vy*step;
+
+ if(player.y+player.h>=groundY){
+  player.y=groundY-player.h;
+  player.vy=0;
+  player.onGround=true;
+ }
+
+ spawnTimer-=step;
+ if(spawnTimer<=0)spawnObstacle();
+
+ for(const o of obstacles)o.x-=speed*step;
+ obstacles=obstacles.filter(o=>o.x+o.w>-20);
+
+ for(const s of shields){
+  s.x-=speed*step;
+  s.phase+=.08*step;
+ }
+ shields=shields.filter(s=>s.x+s.w>-20);
+
+ for(const p of particles){
+  p.x+=p.vx*step;
+  p.y+=p.vy*step;
+  p.vy+=.15*step;
+  p.life-=step;
+ }
+ particles=particles.filter(p=>p.life>0);
+
+ for(const s of stars){
+  s.x+=s.vx*step;
+  s.y+=s.vy*step;
+  s.vy+=.12*step;
+  s.life-=step;
+ }
+ stars=stars.filter(s=>s.life>0);
+
+ const px=player.x+7,py=player.y+5,pw=player.w-14,ph=player.h-7;
+
+ for(let i=shields.length-1;i>=0;i--){
+  const s=shields[i];
+
+  if(px<s.x+s.w&&px+pw>s.x&&py<s.y+s.h&&py+ph>s.y){
+   shields.splice(i,1);
+   shieldTime=10000;
+   shieldFlash=24;
+   burst(s.x+14,s.y+14,22,"#72f7ff");
+  }
+ }
+
+ const near=obstacles.some(o=>o.x>player.x+35&&o.x<player.x+160);
+ if(near&&surpriseTime<=0)surpriseTime=18;
+
+ for(let i=obstacles.length-1;i>=0;i--){
+  const o=obstacles[i];
+  let hit=false;
+
+  if(o.type==="pit"){
+   hit=px+pw>o.x+5&&px<o.x+o.w-5&&player.y+player.h>=groundY-10;
+  }else{
+   const ox=o.x+3,oy=o.y+3,ow=o.w-6,oh=o.h-3;
+   hit=px<ox+ow&&px+pw>ox&&py<oy+oh&&py+ph>oy;
+  }
+
+  if(hit){
+   if(shieldTime>0){
+    obstacles.splice(i,1);
+    shieldTime=0;
+    shieldFlash=30;
+    burst(player.x+25,player.y+25,28,"#72f7ff");
+    playTone("shield");
+   }else{
+    gameOver();
+    return;
+   }
+  }
+ }
+
+ if(score>best&&score>100&&victoryTime<=0){
+  victoryTime=35;
+  playTone("record");
+
+  for(let i=0;i<18;i++){
+   stars.push({
+    x:player.x+20,y:player.y,
+    vx:random(-4,4),vy:random(-5,-1),
+    life:random(18,35),size:random(3,7)
+   });
+  }
+ }
+
+ updateHUD();
+}
+
+// =============================
+// رسم پس‌زمینه
+// =============================
+
+function drawBackground(){
+ const s=seasons[seasonIndex()];
+ const g=ctx.createLinearGradient(0,0,0,H);
+
+ g.addColorStop(0,s.sky);
+ g.addColorStop(1,s.ground);
+ ctx.fillStyle=g;
+ ctx.fillRect(0,0,W,H);
+
+ ctx.fillStyle=s.accent;
+ ctx.globalAlpha=.8;
+ ctx.beginPath();
+ ctx.arc(750,65,27,0,Math.PI*2);
+ ctx.fill();
+ ctx.globalAlpha=1;
+
+ if(seasonIndex()!==3){
+  for(const c of clouds){
+   ctx.fillStyle="#fff";
+   ctx.globalAlpha=.6;
+   ctx.beginPath();
+   ctx.arc(c.x,c.y,c.size*.55,0,Math.PI*2);
+   ctx.arc(c.x+c.size*.5,c.y-7,c.size*.7,0,Math.PI*2);
+   ctx.arc(c.x+c.size,c.y,c.size*.5,0,Math.PI*2);
+   ctx.fill();
+  }
+  ctx.globalAlpha=1;
+ }
+
+ ctx.fillStyle=s.mountain;
+ ctx.globalAlpha=.65;
+ ctx.beginPath();
+ ctx.moveTo(0,groundY);
+
+ for(let x=0;x<=W+100;x+=100){
+  ctx.lineTo(x,190+Math.sin(x*.018)*30);
+ }
+
+ ctx.lineTo(W,groundY);
+ ctx.closePath();
+ ctx.fill();
+ ctx.globalAlpha=1;
+
+ ctx.fillStyle=s.ground;
+ ctx.fillRect(0,groundY,W,H-groundY);
+
+ ctx.fillStyle=s.dark;
+ ctx.globalAlpha=.22;
+ ctx.fillRect(0,groundY,W,3);
+ ctx.globalAlpha=1;
+
+ if(seasonIndex()===1){
+  ctx.fillStyle="#ff693d";
+  ctx.globalAlpha=.5;
+  ctx.fillRect(0,groundY+65,W,5);
+  ctx.globalAlpha=1;
+ }
+}
+
+function drawPlayer(){
+ const x=player.x,y=player.y;
+
+ ctx.fillStyle="#00000022";
+ ctx.beginPath();
+ ctx.ellipse(x+22,groundY+2,27,5,0,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.save();
+
+ if(!player.onGround){
+  ctx.translate(x+22,y+26);
+  ctx.rotate(Math.sin(animationTime*.16)*.10);
+  ctx.translate(-(x+22),-(y+26));
+ }
+
+ if(shieldTime>0){
+  const pulse=1+Math.sin(animationTime*.22)*.05;
+  ctx.strokeStyle=shieldFlash>0?"#ffffff":"#72f7ff";
+  ctx.lineWidth=4;
+  ctx.globalAlpha=.7;
+  ctx.beginPath();
+  ctx.ellipse(x+23,y+25,34*pulse,38*pulse,0,0,Math.PI*2);
+  ctx.stroke();
+  ctx.globalAlpha=1;
+ }
+
+ if(ownsGoldenDino){
+  drawGoldenDino(x,y);
+ }else{
+  ctx.fillStyle="#245c48";
+
+  if(isSliding){
+   ctx.fillRect(x+1,y+27,38,17);
+   ctx.fillRect(x+25,y+17,24,14);
+  }else{
+   ctx.fillRect(x+4,y+19,29,28);
+   ctx.fillRect(x+17,y+2,29,25);
+   ctx.fillRect(x+30,y+17,20,10);
+  }
+
+  ctx.beginPath();
+  ctx.moveTo(x+7,y+34);
+  ctx.lineTo(x-8,y+24+Math.sin(animationTime*.3)*4);
+  ctx.lineTo(x+3,y+42);
+  ctx.closePath();
+  ctx.fill();
+
+  ctx.fillStyle="#fff";
+  ctx.fillRect(x+36,y+(isSliding?22:7),7,7);
+
+  if(player.blinkClosed&&!isSliding){
+   ctx.fillStyle="#245c48";
+   ctx.fillRect(x+35,y+6,9,3);
+  }else{
+   ctx.fillStyle="#14251e";
+   ctx.fillRect(x+39,y+(isSliding?24:9),3,4);
+  }
+
+  if(surpriseTime>0&&player.onGround&&!isSliding){
+   ctx.fillStyle="#14251e";
+   ctx.beginPath();
+   ctx.arc(x+43,y+22,3,0,Math.PI*2);
+   ctx.fill();
+  }
+
+  ctx.fillStyle="#194535";
+
+  if(isSliding){
+   ctx.fillRect(x+7,y+40,17,6);
+   ctx.fillRect(x+25,y+40,15,6);
+  }else if(state==="running"&&player.onGround){
+   const legA=Math.max(0,Math.sin(animationTime*.65))*9;
+   const legB=Math.max(0,Math.sin(animationTime*.65+Math.PI))*9;
+   ctx.fillRect(x+7,y+42,10,8+legA);
+   ctx.fillRect(x+23,y+42,10,8+legB);
+   ctx.fillRect(x+25,y+29+Math.sin(animationTime*.5)*3,12,5);
+  }else{
+   ctx.fillRect(x+7,y+43,10,9);
+   ctx.fillRect(x+23,y+43,10,9);
+  }
+ }
+
+ ctx.restore();
+}
+
+function drawGoldenDino(x,y){
+ const bob=player.onGround&&state==="running"?Math.sin(animationTime*.16)*1.5:0;
+
+ const gold=ctx.createLinearGradient(x,y,x+52,y+50);
+ gold.addColorStop(0,"#fff7b0");
+ gold.addColorStop(.28,"#ffd84a");
+ gold.addColorStop(.62,"#e5a51b");
+ gold.addColorStop(1,"#9d5b08");
+
+ const darkGold="#9f610b",shine="#fff4b1";
+
+ ctx.save();
+ ctx.translate(0,bob);
+ ctx.shadowColor="#ffd54a";
+ ctx.shadowBlur=18;
+
+ ctx.fillStyle=gold;
+ ctx.beginPath();
+ ctx.moveTo(x+12,y+31);
+ ctx.quadraticCurveTo(x-1,y+25,x-9,y+19+Math.sin(animationTime*.25)*2);
+ ctx.quadraticCurveTo(x-3,y+38,x+13,y+40);
+ ctx.closePath();
+ ctx.fill();
+
+ ctx.beginPath();
+ ctx.ellipse(x+22,y+34,19,14,0,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle="#fff0a0";
+ ctx.beginPath();
+ ctx.ellipse(x+25,y+39,11,7,.1,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle=gold;
+ ctx.beginPath();
+ ctx.moveTo(x+25,y+34);
+ ctx.quadraticCurveTo(x+24,y+18,x+31,y+12);
+ ctx.lineTo(x+40,y+14);
+ ctx.quadraticCurveTo(x+34,y+28,x+37,y+34);
+ ctx.closePath();
+ ctx.fill();
+
+ ctx.beginPath();
+ ctx.ellipse(x+38,y+13,13,10,-.12,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.beginPath();
+ ctx.ellipse(x+47,y+18,8,5,.12,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle=darkGold;
+
+ for(let i=0;i<5;i++){
+  const px=x+11+i*6;
+  const py=y+22-Math.sin(i/4*Math.PI)*5;
+  ctx.beginPath();
+  ctx.moveTo(px-3,py+2);
+  ctx.lineTo(px,py-5);
+  ctx.lineTo(px+4,py+3);
+  ctx.closePath();
+  ctx.fill();
+ }
+
+ ctx.fillStyle=gold;
+
+ const legMove=state==="running"&&player.onGround?Math.sin(animationTime*.65)*2:0;
+
+ ctx.fillRect(x+12,y+42,8,8+Math.max(0,legMove));
+ ctx.fillRect(x+29,y+42,8,8+Math.max(0,-legMove));
+
+ ctx.fillStyle=shine;
+ ctx.fillRect(x+11,y+49,10,2);
+ ctx.fillRect(x+28,y+49,10,2);
+
+ ctx.shadowBlur=0;
+ ctx.fillStyle="#38200a";
+ ctx.beginPath();
+ ctx.arc(x+41,y+10,2.4,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle="#fff";
+ ctx.beginPath();
+ ctx.arc(x+41.7,y+9.2,.8,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle=darkGold;
+ ctx.beginPath();
+ ctx.arc(x+51,y+17,1.1,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle="#fff0a1";
+ ctx.strokeStyle="#b8750b";
+ ctx.lineWidth=1.5;
+ ctx.beginPath();
+ ctx.moveTo(x+30,y+5);
+ ctx.lineTo(x+31,y-5);
+ ctx.lineTo(x+37,y+1);
+ ctx.lineTo(x+42,y-7);
+ ctx.lineTo(x+47,y+2);
+ ctx.lineTo(x+51,y-2);
+ ctx.lineTo(x+50,y+7);
+ ctx.closePath();
+ ctx.fill();
+ ctx.stroke();
+
+ ctx.fillStyle="#ff5a6e";
+ ctx.beginPath();
+ ctx.arc(x+37,y+2,1.7,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.fillStyle="#65e4ff";
+ ctx.beginPath();
+ ctx.arc(x+46,y+2,1.7,0,Math.PI*2);
+ ctx.fill();
+
+ ctx.strokeStyle="#fff8cf";
+ ctx.lineWidth=2;
+ ctx.globalAlpha=.8;
+ ctx.beginPath();
+ ctx.moveTo(x+15,y+29);
+ ctx.quadraticCurveTo(x+22,y+23,x+28,y+27);
+ ctx.stroke();
+ ctx.globalAlpha=1;
+
+ ctx.restore();
+}
+
+function drawObstacles(){
+ for(const o of obstacles){
+  if(o.type==="pit"){
+   ctx.fillStyle="#20212a";
+   ctx.beginPath();
+   ctx.moveTo(o.x,groundY);
+   ctx.lineTo(o.x+10,groundY+13);
+   ctx.lineTo(o.x+o.w-10,groundY+13);
+   ctx.lineTo(o.x+o.w,groundY);
+   ctx.closePath();
+   ctx.fill();
+
+   ctx.strokeStyle="#ff6b45";
+   ctx.lineWidth=3;
+   ctx.beginPath();
+   ctx.moveTo(o.x,groundY);
+   ctx.lineTo(o.x+10,groundY+13);
+   ctx.moveTo(o.x+o.w,groundY);
+   ctx.lineTo(o.x+o.w-10,groundY+13);
+   ctx.stroke();
+
+  }else if(o.type==="lava"){
+   ctx.fillStyle="#7e2c2c";
+   ctx.beginPath();
+   ctx.moveTo(o.x,groundY);
+   ctx.lineTo(o.x+5,o.y+15);
+   ctx.lineTo(o.x+o.w*.4,o.y);
+   ctx.lineTo(o.x+o.w*.7,o.y+9);
+   ctx.lineTo(o.x+o.w,groundY);
+   ctx.closePath();
+   ctx.fill();
+
+   ctx.fillStyle="#ffae42";
+   ctx.fillRect(o.x+8,o.y+17,5,6);
+
+  }else{
+   ctx.fillStyle=seasons[o.season].obstacle;
+   ctx.fillRect(o.x+7,o.y+10,o.w-14,o.h-10);
+   ctx.fillRect(o.x,o.y+22,12,7);
+   ctx.fillRect(o.x+o.w-12,o.y+15,12,7);
+
+   ctx.beginPath();
+   ctx.moveTo(o.x+4,o.y+12);
+   ctx.lineTo(o.x+o.w/2,o.y-5);
+   ctx.lineTo(o.x+o.w-4,o.y+12);
+   ctx.closePath();
+   ctx.fill();
+  }
+ }
+}
+
+function drawShields(){
+ for(const s of shields){
+  const bob=Math.sin(s.phase)*4;
+
+  ctx.save();
+  ctx.shadowColor="#48efff";
+  ctx.shadowBlur=16;
+  ctx.fillStyle="#b9fbff";
+  ctx.strokeStyle="#168fa9";
+  ctx.lineWidth=2;
+
+  ctx.beginPath();
+  ctx.moveTo(s.x+14,s.y+bob);
+  ctx.lineTo(s.x+26,s.y+5+bob);
+  ctx.lineTo(s.x+24,s.y+19+bob);
+  ctx.lineTo(s.x+14,s.y+27+bob);
+  ctx.lineTo(s.x+4,s.y+19+bob);
+  ctx.lineTo(s.x+2,s.y+5+bob);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+ }
+}
+
+function drawEffects(){
+ for(const p of particles){
+  ctx.globalAlpha=Math.min(1,p.life/12);
+  ctx.fillStyle=p.color||seasons[seasonIndex()].accent;
+  ctx.fillRect(p.x,p.y,p.size,p.size);
+ }
+
+ for(const s of stars){
+  ctx.globalAlpha=Math.min(1,s.life/10);
+  ctx.fillStyle="#ffd166";
+  ctx.beginPath();
+  ctx.arc(s.x,s.y,s.size,0,Math.PI*2);
+  ctx.fill();
+ }
+
+ ctx.globalAlpha=1;
+
+ if(shieldTime>0){
+  ctx.fillStyle="#102d3c";
+  ctx.globalAlpha=.8;
+  ctx.fillRect(15,15,180,34);
+  ctx.globalAlpha=1;
+  ctx.fillStyle="#8cf8ff";
+  ctx.font="bold 16px Tahoma";
+  ctx.textAlign="left";
+  ctx.fillText("🛡️ سپر: "+(shieldTime/1000).toFixed(1)+" ثانیه",25,37);
+ }
+
+ if(victoryTime>0){
+  ctx.fillStyle="#ffd166";
+  ctx.font="bold 22px Tahoma";
+  ctx.textAlign="center";
+  ctx.fillText("✨ رکورد تازه! ✨",W/2,75);
+ }
+}
+
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ drawBackground();
+ drawObstacles();
+ drawShields();
+ drawPlayer();
+ drawEffects();
+
+ if(state==="ready"){
+  ctx.fillStyle="#172338";
+  ctx.font="bold 20px Tahoma";
+  ctx.textAlign="center";
+  ctx.fillText("برای شروع روی دکمه بازی بزن!",W/2,45);
+ }
+}
+
+// =============================
+// کنترل‌ها
+// =============================
+
+function beginSlide(e){
+ if(e)e.preventDefault();
+ if(state==="ready"||state==="over")startGame();
+ if(state!=="running")return;
+
+ if(player.onGround){
+  isSliding=true;
+  slideTime=35;
+ }
+}
+
+function endSlide(e){
+ if(e)e.preventDefault();
+ isSliding=false;
+ slideTime=0;
+}
+
+function loop(now){
+ if(state!=="running"){
+  raf=0;
+  return;
+ }
+
+ const dt=lastTime?Math.min(Math.max(now-lastTime,0),40):16.67;
+ lastTime=now;
+
+ update(dt);
+ draw();
+
+ if(state==="running")raf=requestAnimationFrame(loop);
+ else raf=0;
+}
+
+// =============================
+// اتصال دکمه‌ها
+// =============================
+
+$("start").addEventListener("click",e=>{
+ e.preventDefault();
+ startGame();
+});
+
+$("overlayStart").addEventListener("click",e=>{
+ e.preventDefault();
+ startGame();
+});
+
+$("jump").addEventListener("pointerdown",e=>{
+ e.preventDefault();
+ jump();
+});
+
+$("pause").addEventListener("click",pauseGame);
+$("restart").addEventListener("click",restartGame);
+
+$("slide").addEventListener("pointerdown",beginSlide);
+
+["pointerup","pointercancel","pointerleave"].forEach(eventName=>{
+ $("slide").addEventListener(eventName,endSlide);
+});
+
+$("soundToggle").addEventListener("click",toggleSound);
+
+$("soundToggle").textContent=soundEnabled?"🔊 صدا: روشن":"🔇 صدا: خاموش";
+
+$("saveName").addEventListener("click",savePlayerName);
+
+$("refreshLeaderboard").addEventListener("click",()=>{
+ loadLeaderboard();
+ loadWeeklyCompetition();
+ checkForUpdates();
+});
+
+document.querySelectorAll("[data-level]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  selectedBoardLevel=button.dataset.level;
+
+  document.querySelectorAll("[data-level]").forEach(item=>{
+   item.classList.toggle("active",item===button);
+  });
+
+  loadLeaderboard();
+ });
+});
+
+// =============================
+// شروع اولیه
+// =============================
+
+const oldName=getSavedName();
+
+if(oldName){
+ $("playerName").value=oldName;
+ $("playerName").disabled=true;
+ $("saveName").disabled=true;
+ $("saveName").textContent="ثبت شد ✓";
+}
+
+updateProfile();
+
+document.addEventListener("keydown",e=>{
+ if(e.code==="Space"||e.code==="ArrowUp"||e.code==="KeyW"){
+  e.preventDefault();
+  if(!e.repeat)jump();
+ }
+
+ if(e.code==="ArrowDown"&&state==="running"){
+  isSliding=true;
+  slideTime=35;
+ }
+
+ if((e.code==="Escape"||e.code==="KeyP")&&!e.repeat)pauseGame();
+ if(e.code==="KeyR"&&!e.repeat)restartGame();
+});
+
+document.addEventListener("keyup",e=>{
+ if(e.code==="ArrowDown")endSlide();
+});
+
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden&&state==="running")pauseGame();
+});
+
+canvas.addEventListener("pointerdown",()=>{
+ if(state==="running")jump();
+});
+
+makeClouds();
+updateHUD();
+draw();
+
+// بررسی دوره‌ای آپدیت
+setInterval(()=>{
+ if(db&&!updateDownloading)checkForUpdates();
+},5*60*1000);
+
+</script>
+</body>
+</html>
